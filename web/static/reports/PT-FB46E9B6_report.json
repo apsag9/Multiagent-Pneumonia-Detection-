@@ -1,0 +1,32 @@
+{
+  "patient_information": {
+    "patient_id": "PT-FB46E9B6",
+    "date_time": "2026-07-08 14:39:53",
+    "image_filename": "IMG-DDB708CA.jpeg"
+  },
+  "model_information": {
+    "model": "DenseNet121",
+    "transfer_learning": "ImageNet-pretrained backbone, fine-tuned for binary classification",
+    "confidence_calibration": "Temperature Scaling (T=1.2609)",
+    "explainability": "Grad-CAM / Grad-CAM++",
+    "risk_assessment": "Risk Intelligence Agent"
+  },
+  "prediction": {
+    "predicted_class": "Pneumonia",
+    "raw_confidence": 0.9999,
+    "calibrated_confidence": 0.9995,
+    "confidence_level": "High"
+  },
+  "explainability": {
+    "gradcam_overlay_path": "static\\results\\gradcam\\PT-FB46E9B6_overlay.jpg",
+    "gradcam_pp_overlay_path": "static\\results\\gradcam\\PT-FB46E9B6_overlay_pp.jpg",
+    "activation_score": 0.8944,
+    "explanation": "Grad-CAM highlights a strong, focal activation region, consistent with the predicted opacity pattern associated with pneumonia."
+  },
+  "risk_assessment": {
+    "risk_score": 0.968,
+    "risk_category": "High",
+    "clinical_recommendation": "IMMEDIATE ACTION required. High-probability pneumonia with strong radiological evidence. Urgent clinical assessment and antibiotic therapy initiation recommended."
+  },
+  "conclusion": "Chest X-ray analysis indicates Pneumonia with high calibrated confidence. Grad-CAM highlights a strong, focal activation region, consistent with the predicted opacity pattern associated with pneumonia. Overall risk is categorized as High. Immediate clinical review is recommended."
+}

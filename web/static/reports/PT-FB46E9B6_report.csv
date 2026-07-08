@@ -1,0 +1,2 @@
+patient_id,date_time,image_filename,predicted_class,raw_confidence,calibrated_confidence,confidence_level,activation_score,risk_score,risk_category
+PT-FB46E9B6,2026-07-08 14:39:53,IMG-DDB708CA.jpeg,Pneumonia,0.9999,0.9995,High,0.8944,0.968,High

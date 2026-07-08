@@ -1,0 +1,2 @@
+patient_id,date_time,image_filename,predicted_class,raw_confidence,calibrated_confidence,confidence_level,activation_score,risk_score,risk_category
+PT-6A88347D,2026-07-07 12:36:55,IMG-2F7C8E62.jpeg,Normal,0.9825,0.0393,High,0.25,0.1025,Low

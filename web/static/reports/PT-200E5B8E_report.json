@@ -1,0 +1,32 @@
+{
+  "patient_information": {
+    "patient_id": "PT-200E5B8E",
+    "date_time": "2026-07-08 14:37:17",
+    "image_filename": "IMG-8F22ADA2.jpeg"
+  },
+  "model_information": {
+    "model": "DenseNet121",
+    "transfer_learning": "ImageNet-pretrained backbone, fine-tuned for binary classification",
+    "confidence_calibration": "Temperature Scaling (T=1.2609)",
+    "explainability": "Grad-CAM / Grad-CAM++",
+    "risk_assessment": "Risk Intelligence Agent"
+  },
+  "prediction": {
+    "predicted_class": "Normal",
+    "raw_confidence": 0.9825,
+    "calibrated_confidence": 0.0393,
+    "confidence_level": "High"
+  },
+  "explainability": {
+    "gradcam_overlay_path": "static\\results\\gradcam\\PT-200E5B8E_overlay.jpg",
+    "gradcam_pp_overlay_path": "static\\results\\gradcam\\PT-200E5B8E_overlay_pp.jpg",
+    "activation_score": 0.25,
+    "explanation": "Grad-CAM shows a diffuse, low-intensity activation with no dominant consolidation pattern, consistent with a Normal prediction."
+  },
+  "risk_assessment": {
+    "risk_score": 0.1025,
+    "risk_category": "Low",
+    "clinical_recommendation": "Routine follow-up. Low pneumonia probability with minimal activation. Standard monitoring; repeat imaging if clinical symptoms persist beyond 5-7 days."
+  },
+  "conclusion": "Chest X-ray analysis indicates Normal with high calibrated confidence. Grad-CAM shows a diffuse, low-intensity activation with no dominant consolidation pattern, consistent with a Normal prediction. Overall risk is categorized as Low. Routine monitoring is sufficient."
+}

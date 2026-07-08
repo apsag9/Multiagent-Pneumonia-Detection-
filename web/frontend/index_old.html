@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAI Pneumonia Detection - AI-Powered Chest X-ray Analysis</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <i class="fas fa-heartbeat logo-icon"></i>
+                <span class="logo-text">MedAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-tab="home">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#about" class="nav-link">About AI</a></li>
+            </ul>
+            <div class="nav-cta">
+                <button class="btn btn-primary" onclick="scrollToAnalyze()">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-microscope logo-icon"></i>
+                <div class="logo-text">
+                    <span class="brand-name">MedAI-X</span>
+                    <span class="brand-sub">Multi-Agent Explanable AI</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="home" id="nav-home">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="analyze" id="nav-analyze">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>Diagnostic Console</span>
+                </a>
+                <a href="#" class="nav-item disabled" data-tab="results" id="nav-results" style="opacity: 0.5; pointer-events: none;">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Analysis Results</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="about" id="nav-about">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>System Architecture</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-dot online"></span>
+                    <span class="status-text" id="system-status-text">AI Core: Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">MedAI-X Platform</h1>
+                    <p class="subtitle" id="page-subtitle">Clinical Decision Support and Diagnostics System</p>
+                </div>
+                <div class="user-profile">
+                    <i class="fa-solid fa-user-doctor user-icon"></i>
+                    <span>Clinician Portal</span>
+                </div>
+            </header>
+
+            <!-- Content Screens -->
+            <div class="screen-container">
+                
+                <!-- HOME SCREEN -->
+                <section class="screen active" id="screen-home">
+                    <div class="welcome-banner">
+                        <div class="banner-content">
+                            <h2>Explainable AI System for Chest Diagnostics</h2>
+                            <p>An advanced multi-agent clinical decision support system utilizing deep transfer learning, temperature calibration, and visual gradient explanation overlays to assist radiologists in pneumonia detection and risk intelligence grading.</p>
+                            <button class="btn btn-primary" onclick="switchTab('analyze')">
+                                <i class="fa-solid fa-play"></i> Launch Diagnostic Console
+                            </button>
+                        </div>
+                        <div class="banner-badge">
+                            <div class="badge-ring">6</div>
+                            <span>Active Agents</span>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">The Multi-Agent Pipeline</h3>
+                    <div class="agent-grid">
+                        <!-- Agent 0 -->
+                        <div class="agent-card">
+                            <div class="agent-num">00</div>
+                            <div class="agent-header">
+                                <i class="fa-solid fa-shield-halved agent-icon validation"></i>
+                                <h4>Input Validation</h4>
+                            </div>
+                            <p>Leverages a ResNet18 model to automatically classify incoming images into chest vs. non-chest, filtering out erroneous uploads and corrupt data immediately.</p>
+                        </div>
+
+                        <!-- Agent 1 -->
+                        <div class="agent-card">
+                            <div class="agent-num">01</div>
+                            <div class="agent-header">
+                                <i class="fa-solid fa-viruses agent-icon detection"></i>
+                                <h4>Disease Detection</h4>
+                            </div>
+                            <p>Utilizes a fine-tuned DenseNet121 deep learning model trained on chest radiographs to predict Normal vs. Pneumonia case probabilities.</p>
+                        </div>
+
+                        <!-- Agent 2 -->
+                        <div class="agent-card">
+                            <div class="agent-num">02</div>
+                            <div class="agent-header">
+                                <i class="fa-solid fa-sliders agent-icon calibration"></i>
+                                <h4>Confidence Calibration</h4>
+                            </div>
+                            <p>Applies learned temperature scaling parameters to correct model overconfidence, aligning neural logits directly with real empirical clinical probabilities.</p>
+                        </div>
+
+                        <!-- Agent 3 -->
+                        <div class="agent-card">
+                            <div class="agent-num">03</div>
+                            <div class="agent-header">
+                                <i class="fa-solid fa-chart-line agent-icon explainability"></i>
+                                <h4>Explainability (Grad-CAM)</h4>
+                            </div>
+                            <p>Computes spatial activation maps (Grad-CAM & Grad-CAM++) on the target convolutional layer, highlighting precise regions supporting the pneumonia diagnosis.</p>
+                        </div>
+
+                        <!-- Agent 4 -->
+                        <div class="agent-card">
+                            <div class="agent-num">04</div>
+                            <div class="agent-header">
+                                <i class="fa-solid fa-brain agent-icon risk"></i>
+                                <h4>Risk Intelligence</h4>
+                            </div>
+                            <p>Synthesizes the calibrated probability and explainability scores to determine a final patient risk index and issue clinical recommendation text.</p>
+                        </div>
+
+                        <!-- Agent 5 -->
+                        <div class="agent-card">
+                            <div class="agent-num">05</div>
+                            <div class="agent-header">
+                                <i class="fa-solid fa-file-invoice agent-icon report"></i>
+                                <h4>Report Generation</h4>
+                            </div>
+                            <p>Compiles diagnostic parameters, visual overlays, and recommendations into accessible, downloadable medical PDF, JSON, and CSV report logs.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ANALYZE SCREEN -->
+                <section class="screen" id="screen-analyze">
+                    <div class="upload-container">
+                        <div class="console-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-stethoscope"></i> Image Diagnostic Console</h3>
+                                <p>Upload a standard frontal Chest X-ray image (JPG, JPEG, or PNG) for analysis.</p>
+                            </div>
+                            
+                            <div class="drag-drop-area" id="drop-zone">
+                                <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg" style="display: none;">
+                                <div class="drop-illustration">
+                                    <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                                    <p class="drop-text-primary">Drag & Drop Chest X-ray image here</p>
+                                    <p class="drop-text-secondary">or click to browse local directory</p>
+                                </div>
+                            </div>
+
+                            <div class="preview-area" id="preview-container" style="display: none;">
+                                <div class="preview-frame">
+                                    <img id="image-preview" src="#" alt="Chest X-Ray Preview">
+                                    <!-- Scanning Scanline Effect -->
+                                    <div class="scanline" id="preview-scanline"></div>
+                                </div>
+                                <div class="preview-meta">
+                                    <p class="filename-text" id="preview-filename">image.png</p>
+                                    <p class="filesize-text" id="preview-filesize">2.4 MB</p>
+                                    <button class="btn btn-danger-outline btn-sm" id="btn-clear-image">
+                                        <i class="fa-solid fa-trash-can"></i> Remove Image
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="console-actions">
+                                <button class="btn btn-primary btn-lg w-100" id="btn-run-analysis" disabled>
+                                    <i class="fa-solid fa-microchip"></i> Run Diagnostics Pipeline
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Processing State Loader Panel -->
+                        <div class="console-card loader-card" id="loader-panel" style="display: none;">
+                            <div class="processing-header">
+                                <i class="fa-solid fa-circle-notch fa-spin spinner"></i>
+                                <h3>Processing Diagnostic Pipeline</h3>
+                                <p id="pipeline-status-subtext">Executing 6-Agent AI System...</p>
+                            </div>
+                            <div class="progress-steps">
+                                <div class="step-progress-bar">
+                                    <div class="step-progress-fill" id="step-bar-fill" style="width: 0%;"></div>
+                                </div>
+                                <div class="step-node" id="step-node-0">
+                                    <span class="node-bullet"></span>
+                                    <span class="node-label">Validation</span>
+                                </div>
+                                <div class="step-node" id="step-node-1">
+                                    <span class="node-bullet"></span>
+                                    <span class="node-label">Detection</span>
+                                </div>
+                                <div class="step-node" id="step-node-2">
+                                    <span class="node-bullet"></span>
+                                    <span class="node-label">Calibration</span>
+                                </div>
+                                <div class="step-node" id="step-node-3">
+                                    <span class="node-bullet"></span>
+                                    <span class="node-label">Explainability</span>
+                                </div>
+                                <div class="step-node" id="step-node-4">
+                                    <span class="node-bullet"></span>
+                                    <span class="node-label">Risk Intel</span>
+                                </div>
+                                <div class="step-node" id="step-node-5">
+                                    <span class="node-bullet"></span>
+                                    <span class="node-label">Reporting</span>
+                                </div>
+                            </div>
+                            <div class="console-log-box" id="console-logs">
+                                <div class="log-line text-info">> Initializing server communication...</div>
+                            </div>
+                        </div>
+
+                        <!-- Error Message Banner -->
+                        <div class="alert-banner" id="error-banner" style="display: none;">
+                            <div class="alert-icon">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4 id="error-title">Pipeline Stopped</h4>
+                                <p id="error-message">Description of error message here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RESULTS SCREEN -->
+                <section class="screen" id="screen-results">
+                    <!-- Top Diagnostics Overview -->
+                    <div class="results-layout">
+                        <!-- Left Panel: Imaging Views -->
+                        <div class="results-left">
+                            <div class="results-card">
+                                <h3><i class="fa-solid fa-image"></i> Radiographic Views</h3>
+                                <div class="imaging-carousel-tabs">
+                                    <button class="img-tab active" onclick="switchImgTab('orig')" id="btn-img-orig">Original X-ray</button>
+                                    <button class="img-tab" onclick="switchImgTab('gc')" id="btn-img-gc">Grad-CAM Overlay</button>
+                                    <button class="img-tab" onclick="switchImgTab('gcpp')" id="btn-img-gcpp">Grad-CAM++ Overlay</button>
+                                    <button class="img-tab" onclick="switchImgTab('heat')" id="btn-img-heat">Raw Heatmap</button>
+                                </div>
+                                <div class="image-viewer-frame">
+                                    <img id="result-view-img" src="#" alt="Radiograph view">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Diagnostics Parameters -->
+                        <div class="results-right">
+                            <!-- Primary Diagnosis Card -->
+                            <div class="results-card diagnosis-card" id="diagnosis-metric-card">
+                                <div class="diagnosis-badge-area">
+                                    <span class="badge" id="badge-prediction">Normal</span>
+                                    <span class="badge badge-risk" id="badge-risk-tier">Low Risk</span>
+                                </div>
+                                <div class="diagnostic-id-date">
+                                    <span id="label-patient-id">Patient: PT-3982F</span>
+                                    <span id="label-analysis-date">05-07-2026 10:15:32</span>
+                                </div>
+                            </div>
+
+                            <!-- Metrics Grid -->
+                            <div class="metrics-grid">
+                                <!-- Metric 1 -->
+                                <div class="metric-card">
+                                    <div class="metric-icon"><i class="fa-solid fa-viruses"></i></div>
+                                    <div class="metric-label">Raw Probability</div>
+                                    <div class="metric-value" id="val-raw-prob">0.00%</div>
+                                    <div class="metric-helper">Model output unscaled</div>
+                                </div>
+
+                                <!-- Metric 2 -->
+                                <div class="metric-card">
+                                    <div class="metric-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                                    <div class="metric-label">Calibrated Prob</div>
+                                    <div class="metric-value text-primary" id="val-calibrated-prob">0.00%</div>
+                                    <div class="metric-helper">Scales logits (Agent 2)</div>
+                                </div>
+
+                                <!-- Metric 3 -->
+                                <div class="metric-card">
+                                    <div class="metric-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                                    <div class="metric-label">Confidence Level</div>
+                                    <div class="metric-value" id="val-conf-level">Low</div>
+                                    <div class="metric-helper">Empirical certainty class</div>
+                                </div>
+
+                                <!-- Metric 4 -->
+                                <div class="metric-card">
+                                    <div class="metric-icon"><i class="fa-solid fa-chart-area"></i></div>
+                                    <div class="metric-label">Activation Intensity</div>
+                                    <div class="metric-value" id="val-act-score">0.000</div>
+                                    <div class="metric-helper">Mean top-10% heatmap values</div>
+                                </div>
+                            </div>
+
+                            <!-- Risk Score Meter -->
+                            <div class="results-card risk-meter-card">
+                                <h3><i class="fa-solid fa-shield-heart"></i> Risk Intelligence Score</h3>
+                                <div class="risk-meter-layout">
+                                    <div class="risk-gauge-container">
+                                        <!-- Risk Score Ring -->
+                                        <svg class="progress-ring-svg" width="120" height="120">
+                                            <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="progress-ring-fill" id="risk-progress-fill" cx="60" cy="60" r="50"></circle>
+                                        </svg>
+                                        <div class="risk-gauge-val" id="risk-score-display">0.00</div>
+                                    </div>
+                                    <div class="risk-info">
+                                        <p class="risk-formula">Risk = 0.7 &times; P_cal + 0.3 &times; Activation</p>
+                                        <p class="risk-desc">Combining calibrated statistical model outputs and quantitative convolutional activations (Agent 4).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinical Recommendation and Narrative -->
+                    <div class="clinical-details-panel">
+                        <div class="results-card rec-card">
+                            <h3><i class="fa-solid fa-file-medical"></i> Clinician Guidance & Action</h3>
+                            <div class="rec-section">
+                                <h5>Clinical Recommendation</h5>
+                                <p class="recommendation-text" id="txt-clinical-rec">No recommendations generated.</p>
+                            </div>
+                            <div class="rec-section">
+                                <h5>Diagnostic Conclusion (AI Agent 5 Narrative)</h5>
+                                <p class="explanation-text" id="txt-ai-conclusion">No conclusion narrative generated.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Downloads Section -->
+                    <div class="reports-download-panel">
+                        <div class="results-card">
+                            <h3><i class="fa-solid fa-download"></i> Download Exportable Reports</h3>
+                            <p class="download-subtext">Clinical audits, telemetry backups, and records are available below:</p>
+                            <div class="download-buttons-grid">
+                                <a href="#" class="download-link" id="link-download-pdf">
+                                    <div class="download-icon pdf"><i class="fa-solid fa-file-pdf"></i></div>
+                                    <div class="download-info">
+                                        <span class="dl-title">Download PDF Report</span>
+                                        <span class="dl-meta">Formatted Clinician Review File</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="download-link" id="link-download-json">
+                                    <div class="download-icon json"><i class="fa-solid fa-file-code"></i></div>
+                                    <div class="download-info">
+                                        <span class="dl-title">Download JSON Summary</span>
+                                        <span class="dl-meta">Telemetry data backup</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="download-link" id="link-download-csv">
+                                    <div class="download-icon csv"><i class="fa-solid fa-file-csv"></i></div>
+                                    <div class="download-info">
+                                        <span class="dl-title">Download CSV Summary</span>
+                                        <span class="dl-meta">Spreadsheet log compatible row</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ABOUT SCREEN -->
+                <section class="screen" id="screen-about">
+                    <div class="results-card">
+                        <h3><i class="fa-solid fa-server"></i> System Architecture</h3>
+                        <p>The Multi-Agent Explainable AI System functions as a clinical decision-support pipeline, separating independent tasks into discrete components:</p>
+                        
+                        <div class="architecture-flow">
+                            <div class="arch-box">
+                                <div class="arch-title">Input Image</div>
+                                <div class="arch-sub">X-ray Upload</div>
+                            </div>
+                            <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            
+                            <div class="arch-box highlight-v">
+                                <div class="arch-title">Agent 0</div>
+                                <div class="arch-sub">Validation (ResNet18)</div>
+                            </div>
+                            <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            
+                            <div class="arch-box highlight-d">
+                                <div class="arch-title">Agent 1</div>
+                                <div class="arch-sub">Detection (DenseNet121)</div>
+                            </div>
+                            <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            
+                            <div class="arch-box highlight-c">
+                                <div class="arch-title">Agent 2</div>
+                                <div class="arch-sub">Calibration (Logits scaling)</div>
+                            </div>
+                            <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            
+                            <div class="arch-box highlight-e">
+                                <div class="arch-title">Agent 3</div>
+                                <div class="arch-sub">Explainability (Grad-CAM)</div>
+                            </div>
+                            <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            
+                            <div class="arch-box highlight-r">
+                                <div class="arch-title">Agent 4</div>
+                                <div class="arch-sub">Risk Intelligence</div>
+                            </div>
+                            <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            
+                            <div class="arch-box highlight-p">
+                                <div class="arch-title">Agent 5</div>
+                                <div class="arch-sub">Report Compiler</div>
+                            </div>
+                        </div>
+
+                        <div class="arch-details">
+                            <h4>Design Philosophy & Key Enhancements</h4>
+                            <ul>
+                                <li><strong>Modular Logic Separation</strong>: Every diagnostic component executes its own single responsibility, allowing cleaner testing, maintainability, and deployment.</li>
+                                <li><strong>Empirical logit scaling</strong>: Calibration parameters prevent the typical neural overconfidence, offering doctors a statistical probability they can rely on.</li>
+                                <li><strong>Explainable Activation</strong>: Showing where the model looks builds trust in the diagnoses, validating consolidation zones against real radiological signs of pneumonia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    
+    <!-- Main Controller Script -->
+    <script src="/frontend/app.js"></script>
+</body>
+</html>
+
